@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rise-ibd"
+version = "0.1.1"
+description = "RISE: Relatedness Inference through Sequence Encoding — relatedness inference from genotype probabilities with multi-scale neural CRFs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.24",
+    "h5py>=3.8",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+# mamba-ssm 不放进默认依赖，避免用户 pip 安装时触发源码编译失败；推理在无 mamba-ssm 时走内置回退
+mamba = [
+    "mamba-ssm>=2.0",
+    "causal-conv1d>=1.4.0",
+    "einops",
+]
+
+[project.urls]
+Repository = "https://github.com/3JinDi/RISE-python"
+
+[project.scripts]
+rise-prepare = "rise_ibd.inference.prepare_data:main"
+rise-infer = "rise_ibd.inference.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rise_ibd = ["weights/*.pth"]

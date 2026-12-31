@@ -1,0 +1,4 @@
+sample1	sample2	label
+FS1	FS2	full sibling
+FS1	UN	unrelated
+FS2	UN	unrelated

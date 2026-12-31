@@ -1,0 +1,44 @@
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local datasets and intermediate HDF5 files (do not commit large data files)
+data/
+my_data/
+*.h5
+
+# Training checkpoints, logs, and exported intervals
+checkpoints/
+logs/
+*.log
+*.pth.tar
+
+# Default inference outputs
+predictions.csv
+ibd_states/
+ibd_post/
+
+# Local refactor backups
+backup_before_param/
+backup_before_restructure/
+*.bak
+
+# Editor and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python packaging build artifacts
+build/
+dist/
+*.egg-info/
